@@ -1,18 +1,13 @@
 class Solution {
     public int maxProduct(int[] nums) {
-        int ans=Integer.MIN_VALUE;
-
-        int currMax=1,currMin=1;
+        int cmin=1,cmax=1,ans=Integer.MIN_VALUE;
 
         for(int n:nums){
-            int x=currMax*n;
-
-            currMax=Math.max(x,Math.max(currMin*n,n));
-            currMin=Math.min(x,Math.min(currMin*n,n));
-
-            ans=Math.max(ans,currMax);
+            int p=n*cmax;
+            cmax=Math.max(p,Math.max(n,n*cmin));
+            cmin=Math.min(p,Math.min(n,n*cmin));
+            ans=Math.max(ans,cmax);
         }
-
         return ans;
     }
 }
