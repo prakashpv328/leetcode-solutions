@@ -14,7 +14,7 @@ class Solution {
     private int solve(int i,int j,String s){
         if(i>j) return 0;
 
-        // if(i==j) return 1;
+        if(i==j) return 1;
 
         if(dp[i][j]!=-1) return dp[i][j];
 
