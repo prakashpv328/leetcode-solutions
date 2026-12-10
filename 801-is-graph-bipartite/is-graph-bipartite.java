@@ -16,8 +16,7 @@ class Solution {
     boolean dfs(int node,int c,int []color,int [][]graph){
         color[node]=c;
         for(int n:graph[node]){
-            if(color[n]==-1){
-                if(!dfs(n,1-c,color,graph)) return false;
+            if(color[n]==-1 && !dfs(n,1-c,color,graph)){ return false;
             }
             else if(color[n]==color[node]){
                 return false;
