@@ -15,9 +15,9 @@ class Solution {
         return;
     }
 
-    if (candidates[id] > target) {
-        return; 
-    }
+    // if (candidates[id] > target) {
+    //     return; 
+    // }
 
         list.add(candidates[id]);
         combSum(id+1,list,target-candidates[id],candidates,ans);
