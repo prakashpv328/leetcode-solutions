@@ -1,5 +1,6 @@
 class Solution {
     public int makeConnected(int n, int[][] connections) {
+        if(connections.length<(n-1)) return -1;
         DisjointSet ds=new DisjointSet(n);
         for(int i=0;i<connections.length;i++){
             ds.unionByRank(connections[i][0],connections[i][1]);
@@ -10,7 +11,6 @@ class Solution {
                 com++;
             }
         }
-        if(connections.length<(n-1)) return -1;
         return com-1;
     }
 }
