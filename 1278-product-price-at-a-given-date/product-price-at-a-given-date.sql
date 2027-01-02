@@ -15,7 +15,9 @@ select product_id,
         p1.change_date<='2019-08-16'
     order by p1.change_date desc limit 1
     ),10) as price
-from Products p
-group by product_id
+from (
+    select distinct product_id
+    from Products
+) as p
 -- order by price desc
 
